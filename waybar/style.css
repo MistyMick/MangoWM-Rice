@@ -1,0 +1,130 @@
+/* MangoBar - Dark Blue / Square / Compact */
+
+
+@define-color color-bg      #101520;
+@define-color color-fg      #d1dae8;
+@define-color color-bg-alt  #101520;
+
+@define-color color-button-urgent-bg    #3c4a60;
+@define-color color-button-urgent-fg    #e0e8f0;
+@define-color color-workspace-button-bg #101520;
+@define-color color-workspace-button-fg #d1dae8;
+@define-color color-workspace-button-hover-bg   #2a3648;
+@define-color color-workspace-button-hover-fg   #e0e8f0;
+@define-color color-workspace-button-focused-bg #6c7e97;
+@define-color color-workspace-button-focused-fg #101520;
+
+
+*{
+  font-family: "Iosevka Nerd Font", monospace;
+  /*font-family: "JetBrainsMono Nerd Font", monospace;*/
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 0;
+
+}
+
+window#waybar {
+  background-color: @color-bg;
+  color: @color-fg;
+}
+
+#workspaces button {
+  padding: 0 6px;
+  color: @color-button-urgent-fg;
+  background-color: @color-workspace-button-bg;
+}
+#workspaces button.active{
+  color: @color-workspace-button-fg;
+  background-color: @color-workspace-button-focused-bg;
+}
+
+#workspaces button.empty{
+  color: @color-workspace-button-fg;
+}
+
+#workspaces button.empty.active{
+  color: @color-workspace-button-fg;
+  border-bottom: 3px solid @color-fg;
+}
+
+#workspaces button.urgent {
+  background-color: @color-button-urgent-bg
+}
+
+button:hover{
+  background: inherit;
+  box-shadow: inset 0 -3px #ffffff;
+}
+
+#layout {
+  background-color: #101520;
+  color: #C68A93;
+  padding: 0 10px;
+  margin: 0;
+}
+
+
+#clock,
+#custom-sep,
+#battery,
+#cpu,
+#wireplumber
+#memory,
+#network,
+#mpris,
+#tray {
+  padding: 0 8px;
+  color: @color-fg;
+}
+
+#mpris,
+#wireplumber {
+  color: #C68A93;
+  border-bottom: 0px solid @color-bg;
+}
+
+#network {
+  color: #C68A93;
+  border-bottom: 0px solid @color-bg;
+}
+
+#memory,
+#cpu,
+#battery {
+  color: #C68A93;
+  border-bottom: 0px solid @color-bg;
+}
+
+#clock {
+  color: #C68A93;
+  border-bottom: 0px solid @color-bg;
+}
+
+#wireplumber {
+  color: #C68A93;
+  padding: 0 8px;
+  border-bottom: 0px solid @color-bg;
+}
+
+#wireplumber.muted {
+  color: #8A402D;
+  border-bottom: 0px solid @color-button-urgent-fg;
+}
+
+#custom-arch {
+  padding-left: 5px;
+  margin-left: 2px;
+  margin-right: 6px;
+  font-size: 20px;
+  color: #C68A93;
+}
+
+#custom-cpucat{
+  font-family: "Waycat", monospace;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  padding-left: 8px;
+  padding-right: 8px;
+}

@@ -1,0 +1,122 @@
+{
+//-*- mode: jsonc -*-
+    "layer": "top",
+    "position": "top",
+    "height": 20,
+    "spacing": 4,
+
+    "modules-left": [
+        "custom/arch",
+        "ext/workspaces",
+        "mango/layout",
+        "custom/sep",
+        "mpris"
+    ],
+    "modules-center": [
+    "window"
+  ],
+
+    "modules-right": [
+        "custom/cpucat",
+        "tray",
+          "wireplumber",
+        "cpu",
+          "memory",
+        "clock"
+    ],
+
+    "ext/workspaces": {
+        "disable-scroll": true,
+        "on-click": "activate",
+        "on-click-right": "toggle",
+        //"all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "*": 9
+       }
+    },
+
+    "custom/arch": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "wlogout -C ~/.config/wlogout/style.css -l ~/.config/wlogout/layout -b 3"
+    },
+
+    "custom/cpucat": {
+        "exec": "~/.config/waybar/scripts/catloop.sh"
+    },
+
+    "ext/window": {
+        "max-length": 40,
+        "seperate-outputs": false
+    },
+
+    "mpris": {
+        "format": " {artist} - {title}",
+        "format-paused": "󰐊 {artist} - {title}",
+        "max-length": 45,
+        "tooltip": true,
+        "player": "limusic"
+    },
+
+    "wireplumber": {
+        "format": "Vol: {volume}%",
+        "format-muted": "Muted",
+        "on-click": "pavucontrol"
+    },
+
+    "tray": {
+        "spacing": 10
+    },
+
+    "clock": {
+        "format-alt": "{:%Y-%m-%d}"
+    },
+
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "tooltip": false
+    },
+
+    "memory": {
+        "format": " {}%"
+    },
+
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "Bat: {capacity}% {icon} {time}",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "Bat {capacity}%",
+        "format-time": "{H}:{M}",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "network": {
+        "format": "Connected",
+        "format-disconnected": "Disconnected ⚠"
+    },
+
+    "custom/sep": {
+        "format": "|",
+        "interval": "once"
+    },
+    
+    "mango/layout": {
+      "format": "{symbol}",
+      "format-tile": "󰕰 T",
+      "format-scroller": "󰆾 S",
+      "format-monocle": "󰊓 M",
+      "format-grid": "▦ G",
+      "format-dwindle": "󰖯 Dw",
+      "format-spiral": "󰑃 S",
+      "format-deck": "▤ D"
+    },
+    
+
+}
+```
